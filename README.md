@@ -5,22 +5,6 @@ understand the resource allocation, preemption, and failure-recovery
 concepts behind real schedulers like Slurm and PBS — the same class of
 system used to run GPU clusters for ML training.
 
-**Live demo:** _add your deployment URL here once deployed_
-
-## Why this project exists
-
-Most "ML projects" demonstrate training a model. This one deliberately
-does the opposite — it has nothing to do with model accuracy, and
-everything to do with the infrastructure that decides WHO gets to train,
-WHEN, and what happens when something fails mid-run. That's the layer
-real ML infrastructure teams own.
-
-I'd previously used PBS on NCAR's Derecho cluster for my own research
-workloads (submitting jobs, requesting resources, dealing with wall-time
-limits and queue contention) without ever building the scheduling logic
-itself. This project closes that gap — implementing the actual decision-
-making a scheduler performs, not just using one.
-
 ## What this project covers
 
 | Concept | What's implemented |
@@ -33,7 +17,7 @@ making a scheduler performs, not just using one.
 | Permanent job history | Every job's full lifecycle (including crashes, preemptions, retries) is tracked and never silently dropped, even after reaching a terminal state |
 | Live dashboard | Real-time WebSocket-driven visualization of GPU occupancy, the running/queued/completed job lists, and live progress bars |
 
-## Architecture notes / honest limitations
+## Architecture notes / limitations
 
 - **This is a simulation on a single machine**, not a real multi-node
   cluster — "GPUs" are an in-memory abstraction (a countable resource
